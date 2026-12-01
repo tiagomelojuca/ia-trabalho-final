@@ -39,17 +39,32 @@ TELEFONE = re.compile(r"\(?\b\d{2}\)?\s?\d{4,5}[-.\s]?\d{4}\b")
 CPF = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")
 
 MAX_NOMES = 3  # trecho com mais nomes que isso é uma lista de pessoas: descartado
-# O NER às vezes marca termos institucionais como pessoa ("Auxílio Moradia", "Anexo I").
-# Entidades com alguma dessas palavras não são mascaradas.
+# O NER às vezes marca termos institucionais como pessoa ("Auxílio Moradia", "Anexo I")
+# e às vezes emenda o nome no que vem depois ("Fulana de Tal DIVISÃO DE ...").
+# Só a sequência de palavras com cara de nome antes de uma dessas palavras é mascarada.
 NAO_NOME = set("""
 auxilio auxilios bloco anexo duvidas frequentes cotas endereco curriculo lattes certidao negativa
-termo aditivo cum laude magna summa superintendencia pro-reitor pro-reitora pro-reitoria professor
+termo aditivo cum laude magna summa superintendencia pro proreitor proreitora proreitoria professor
 professora magisterio superior areas verdes bolsa bolsas outras dificuldades requerimento doutor
 honoris causa emerito emerita construtora ltda visitante nacional design departamento curso centro
 programa edital portaria resolucao universidade ufc coordenadoria coordenacao secretaria campus
 biblioteca restaurante residencia sistema plataforma premio semana encontro mostra seminario
 instituto faculdade escola nucleo laboratorio projeto conselho camara comissao divisao setor
+secao assessoria fone titulo mudanca busca capes distincao operacionalizacao certificado assistencia
+gabinete reitoria ministerio periodo
 """.split())
+CONECTIVOS = {"de", "da", "do", "dos", "das", "e"}
+PALAVRA_NOME = re.compile(r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõçü'’]+$")
+_CAP = r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõçü'’]+"
+# Cargo seguido de nome, que o NER costuma perder ("Chefe: Fulana de Tal", "Profª. Fulana Tal")
+CARGO = re.compile(
+    r"(?:\b(?:[Cc]hefe|[Dd]iretora?|[Cc]oordenadora?|[Cc]oordenador\(a\)|[Rr]esponsável|[Aa]utora?"
+    r"|[Oo]rientadora?|[Bb]ibliotecária|[Cc]ontato|Fonte|TITULAR|SUPLENTE)\s*:?"
+    r"|\b(?:Prof|Profa|Profª|Dr|Dra)\.)\s*"
+    rf"({_CAP}(?:\s+(?:(?:de|da|do|dos|das|e)\s+)?{_CAP})+)")
+# ...mas "Campus do Pici Prof. Prisco Bezerra" e "Rua Dr. Fulano" são nomes de lugar: ficam
+LUGAR = re.compile(r"(?i)\b(campus|av\.|avenida|rua|escola|eemti|instituto|biblioteca|audit[óo]rio"
+                   r"|liceu|sala|pra[çc]a|hospital|col[ée]gio|c[áa]tedra|estante|nomead[oa])\s+([\w.]+\s+){0,5}$")
 nlp = None
 
 
@@ -107,25 +122,65 @@ def anonimizar(texto):
     return TELEFONE.sub("[TELEFONE]", texto)
 
 
-def eh_nome(ent):
-    palavras = ent.text.split()
-    if ent.label_ != "PER" or len(palavras) < 2:
-        return False
-    return not any(normalizar(p) in NAO_NOME for p in palavras)
+def nome_no_inicio(palavras):
+    """Quantas das (texto, início, fim) iniciais formam um nome de 2+ palavras (0 se não formam)."""
+    n = 0
+    for i, (p, _, _) in enumerate(palavras):
+        if p.lower() in CONECTIVOS and n:
+            continue
+        if not PALAVRA_NOME.match(p) or normalizar(p) in NAO_NOME:
+            break
+        n = i + 1
+    return n if sum(p.lower() not in CONECTIVOS for p, _, _ in palavras[:n]) >= 2 else 0
+
+
+def spans_de_nomes(doc):
+    """Posições (início, fim) dos nomes de pessoas no texto: entidades PER do NER e nomes após um cargo."""
+    spans = []
+    for e in doc.ents:
+        if e.label_ == "PER":
+            palavras = [(t.text, t.idx, t.idx + len(t.text)) for t in e]
+            n = nome_no_inicio(palavras)
+            if n:
+                spans.append((palavras[0][1], palavras[n - 1][2]))
+    for m in CARGO.finditer(doc.text):
+        palavras = [(w.group(), m.start(1) + w.start(), m.start(1) + w.end())
+                    for w in re.finditer(r"\S+", m.group(1))]
+        n = nome_no_inicio(palavras)
+        if n:
+            spans.append((palavras[0][1], palavras[n - 1][2]))
+    unidos = []  # junta spans sobrepostos (o mesmo nome achado pelo NER e pelo cargo)
+    for ini, fim in sorted(spans):
+        if LUGAR.search(doc.text[max(0, ini - 50):ini]):
+            continue
+        if unidos and ini <= unidos[-1][1]:
+            unidos[-1] = (unidos[-1][0], max(fim, unidos[-1][1]))
+        else:
+            unidos.append((ini, fim))
+    return unidos
 
 
 def mascarar_nomes(textos):
-    """Troca nomes de pessoas por [NOME]. Devolve (texto, nº de nomes) para cada trecho."""
+    """Troca nomes de pessoas por [NOME]. Devolve (texto, nº de nomes) para cada trecho.
+
+    Um nome achado em um trecho é mascarado em todos: o mesmo nome pode aparecer
+    em outro trecho sem nada em volta que o denuncie ("o Farmacêutico Fulano Tal").
+    """
     global nlp
     if nlp is None:
         nlp = spacy.load("pt_core_news_md", exclude=["parser", "lemmatizer", "morphologizer", "attribute_ruler"])
-    saida = []
+    por_trecho, achados = [], set()
     for doc in nlp.pipe(textos, batch_size=8):  # lotes pequenos: o modelo usa bastante memória
-        nomes = [e for e in doc.ents if eh_nome(e)]
-        texto = doc.text
-        for e in reversed(nomes):
-            texto = texto[:e.start_char] + "[NOME]" + texto[e.end_char:]
-        saida.append((texto, len(nomes)))
+        nomes = spans_de_nomes(doc)
+        achados.update(doc.text[ini:fim] for ini, fim in nomes)
+        por_trecho.append((doc.text, nomes))
+    outros = re.compile(r"\b(" + "|".join(map(re.escape, sorted(achados, key=len, reverse=True))) + r")\b")
+    saida = []
+    for texto, nomes in por_trecho:
+        for ini, fim in reversed(nomes):
+            texto = texto[:ini] + "[NOME]" + texto[fim:]
+        texto, n_outros = outros.subn("[NOME]", texto) if achados else (texto, 0)
+        saida.append((texto, len(nomes) + n_outros))
     return saida
 
 

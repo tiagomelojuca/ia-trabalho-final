@@ -93,21 +93,30 @@ Interface em **Gradio** no Colab. No vídeo, mostrar 4–5 perguntas ao vivo:
 
 ```
 data/
-  raw/paginas.jsonl     # saída do scraper
-  trechos.csv           # trechos com pré-rótulo
-  dataset.csv           # trechos rotulados
-  splits/               # train.csv, val.csv, test.csv
-  faq_perguntas.csv     # perguntas das páginas de FAQ (avaliação extra)
+  raw/seeds.csv           # sites raspados
+  raw/regras_tema.csv     # regras de pré-rótulo por URL
+  raw/paginas.jsonl       # saída do scraper (fora do git: tem nomes de pessoas)
+  trechos.csv             # trechos com pré-rótulo
+  rotulagem.xlsx          # planilha de revisão
+  dataset.csv             # trechos rotulados (gerado por consolidar.py)
+  splits/                 # train.csv, val.csv, test.csv, info.json
+  faq_perguntas.csv       # perguntas das páginas de FAQ (avaliação extra)
 src/
-  scraper.py            # crawler
-  trechos.py            # páginas → trechos + pré-rótulo
-  prepare.py            # limpeza e split
-  app.py                # assistente (Gradio)
+  scraper.py              # crawler
+  trechos.py              # páginas → trechos + pré-rótulo + anonimização
+  planilha.py             # trechos → planilha de revisão
+  consolidar.py           # planilha revisada → dataset.csv + taxa de correção + kappa
+  prepare.py              # split por página
+  avaliacao.py            # métricas e gráficos padronizados
+  classificador.py        # interface comum: baseline ou BERTimbau
+  assistente.py           # pergunta → tema → busca de trechos
+  app.py                  # interface Gradio
 notebooks/
-  01_eda.ipynb          # contagens e kappa
   02_baseline.ipynb
-  03_bertimbau.ipynb    # notebook mostrado no vídeo
-  04_avaliacao.ipynb    # erros, perguntas das FAQs, limiar τ
+  03_bertimbau.ipynb      # notebook mostrado no vídeo (Colab)
+  04_avaliacao.ipynb      # perguntas das FAQs, busca, limiar τ
+modelos/                  # baseline.joblib; bertimbau/ (fora do git)
+resultados/               # métricas e gráficos
 docs/
 ```
 

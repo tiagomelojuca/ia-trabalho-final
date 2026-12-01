@@ -3,3 +3,8 @@ __pycache__/
 
 # coleta bruta: contém nomes de pessoas, não publicar (LGPD). Regenerar com src/scraper.py
 data/raw/paginas.jsonl
+
+# modelo treinado (~420 MB): baixar do Colab, não versionar
+modelos/bertimbau/
+*.zip
+.ipynb_checkpoints/

@@ -106,7 +106,10 @@ Os temas são poucos e amplos de propósito: rotular fica rápido e a concordân
    - duplicatas.
 7. **Anonimizar:**
    - e-mails, telefones e CPFs avulsos viram `[EMAIL]`, `[TELEFONE]` e `[CPF]` (regex);
-   - nomes de pessoas viram `[NOME]`, com reconhecimento de entidades do spaCy (`pt_core_news_md`). Só são mascarados nomes com 2 ou mais palavras e sem vocabulário institucional, porque o modelo às vezes confunde termos como "Auxílio Moradia" ou "Anexo I" com pessoas;
+   - nomes de pessoas viram `[NOME]`, com reconhecimento de entidades do spaCy (`pt_core_news_md`). Só são mascarados nomes com 2 ou mais palavras e sem vocabulário institucional, porque o modelo às vezes confunde termos como "Auxílio Moradia" ou "Anexo I" com pessoas. Quando o NER emenda o nome no texto seguinte ("Fulana de Tal DIVISÃO DE..."), só a parte com cara de nome é mascarada;
+   - nomes depois de um cargo ("Chefe:", "Diretora:", "Coordenador(a):", "Autor:", "Fonte:", "Prof.", "Profª.", "Dr." etc.) também viram `[NOME]`, mesmo quando o NER não os reconhece;
+   - um nome achado em um trecho é mascarado em todos os trechos em que aparecer;
+   - nomes de lugares que homenageiam pessoas ("Campus do Pici Prof. Prisco Bezerra", "Biblioteca de Ciências da Saúde Professor Jurandir Marães Picanço", "Auditório Profª. Elidihara Trigueiro Guimarães") ficam no texto: nomeiam o lugar, não tratam de dados da pessoa;
    - trechos com mais de 3 nomes são listas de pessoas e são descartados;
    - as respostas de `faq_perguntas.csv` passam pela mesma limpeza.
 8. **Amostrar:** sortear 1.800 trechos, equilibrando os temas.
@@ -114,6 +117,8 @@ Os temas são poucos e amplos de propósito: rotular fica rápido e a concordân
 Saída: `data/trechos.csv`, com as colunas `id`, `texto`, `url`, `site`, `tema_previsto` e `data_coleta`.
 
 **Resultado de 01/12/2026:** 2.248 trechos candidatos, 542 nomes mascarados, 65 listas de pessoas descartadas, 1.800 trechos na amostra (315 deles com `[NOME]`) e 395 perguntas de FAQ.
+
+**Revisão LGPD de 01/12/2026:** uma varredura dos arquivos publicados achou nomes que a primeira versão do mascaramento deixou passar (diretores e chefes de setor, coordenadores de projeto, autores de trabalhos premiados, uma lista de servidores). A detecção foi corrigida como descrito acima e reaplicada nos trechos já sorteados, sem refazer a amostra, para não perder a rotulagem em andamento: 21 trechos ganharam `[NOME]` e 6 viraram listas de pessoas e saíram da amostra (ids 561, 572, 904, 1411, 1482 e 1628), que ficou com **1.794 trechos**. A planilha `rotulagem.xlsx`, os splits e o baseline foram regenerados. A varredura não achou e-mails, telefones ou CPFs sem máscara.
 
 | tema previsto | trechos na amostra | perguntas de FAQ |
 |---------------|-------------------:|-----------------:|

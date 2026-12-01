@@ -1,0 +1,25 @@
+{
+  "fonte_dos_rotulos": "provisorio",
+  "tamanhos": {
+    "train": 1238,
+    "val": 256,
+    "test": 256
+  },
+  "quase_duplicatas_removidas_do_treino": 42,
+  "temas": [
+    "assistencia_estudantil",
+    "bibliotecas",
+    "estagio",
+    "ingresso",
+    "institucional",
+    "pesquisa_extensao",
+    "pos_graduacao",
+    "sistemas_ti",
+    "vida_academica"
+  ],
+  "sha256": {
+    "train": "40c64046b765",
+    "val": "1130e6a82351",
+    "test": "320a4f64fef1"
+  }
+}
