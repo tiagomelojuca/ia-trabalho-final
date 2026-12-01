@@ -1,0 +1,55 @@
+padrao,tema,motivo
+/intimacoes,_ignorar,intimações citam estudantes pelo nome
+/contatos,_ignorar,listas de nomes e telefones
+/agenda-do-pro-reitor,_ignorar,agenda pessoal
+/cargos-comissionados,_ignorar,lista de servidores
+/equipe,_ignorar,lista de servidores
+time-prex,_ignorar,lista de servidores
+rotinas-wordpress,_ignorar,página interna do site
+pagina-exemplo,_ignorar,página de teste
+avalie-nosso-site,_ignorar,formulário do site
+texto-extra,_ignorar,página interna do site
+prograd.ufc.br/pt/ingresso-na-ufc,ingresso,
+prograd.ufc.br/pt/cursos-de-graduacao,_ignorar,fichas de curso: só nomes e contatos da coordenação
+prograd.ufc.br/pt/bolsas,pesquisa_extensao,monitoria e PET
+prograd.ufc.br/pt/ppe,pesquisa_extensao,programa de bolsas de graduação
+monitores-ppe,pesquisa_extensao,
+/pet,pesquisa_extensao,
+-pet-,pesquisa_extensao,PET
+/pid,pesquisa_extensao,iniciação à docência
+-pid-,pesquisa_extensao,iniciação à docência
+monitoria,pesquisa_extensao,
+mudanca-de-curso,ingresso,
+transferencia,ingresso,
+vagas-remanescentes,ingresso,
+lista-de-espera-sisu,ingresso,
+sisu,ingresso,
+estagio,estagio,
+iniciacao-cientifica,pesquisa_extensao,
+pibic,pesquisa_extensao,
+pibiti,pesquisa_extensao,
+prppg.ufc.br/pt/bolsas/graduacao,pesquisa_extensao,
+prae.ufc.br/pt/trancamento,vida_academica,
+sigaa,sistemas_ti,
+webmail,sistemas_ti,
+gmail-institucional,sistemas_ti,
+email-institucional,sistemas_ti,
+www.ufc.br/estude-na-ufc,ingresso,
+www.ufc.br/pt/estude-na-ufc,ingresso,
+www.ufc.br/ensino/graduacao,vida_academica,
+www.ufc.br/ensino/pos-graduacao,pos_graduacao,
+www.ufc.br/ensino/assistencia-estudantil,assistencia_estudantil,
+www.ufc.br/pesquisa,pesquisa_extensao,
+www.ufc.br/extensao,pesquisa_extensao,
+www.ufc.br/sistemas,sistemas_ti,
+www.ufc.br/cultura,outros,
+www.ufc.br/desporto,outros,
+www.ufc.br/comunicacao,outros,
+agraciados,_ignorar,listas de estudantes premiados
+distincoes-academicas,_ignorar,listas de estudantes premiados
+premios-e-distincoes,_ignorar,listas de premiados
+bolsistas-em-,_ignorar,listas de bolsistas
+lista-de-egressos,_ignorar,lista de egressos
+resultados-de-processos,_ignorar,processos com nomes de alunos
+/leufc,_ignorar,catálogo de livros e autores
+ouvidoria.ufc.br/pt/quem-somos,_ignorar,nomes de estagiários

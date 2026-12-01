@@ -18,17 +18,19 @@ Todos rotulam no Dia 1–2. Cada pessoa apresenta no vídeo a parte que construi
 
 ## Dia 1: scraping
 
+*Scraping, trechos e planilha já feitos em 01/12/2026 (ver [README](../README.md)).*
+
 **Manhã**
-- [ ] (P2 + P4) Navegar nos sites `ufc.br` e montar `seeds.csv`: URL, tema provável e se é FAQ ([DATASET §2](DATASET.md#2-scraping-srcscraperpy))
-- [ ] (P2) Escrever `scraper.py` e deixá-lo rodando
-- [ ] (P3) Preparar a planilha de rotulagem e a tabela de casos-limite ([DATASET §5](DATASET.md#5-rotulagem))
+- [x] (P2 + P4) Navegar nos sites `ufc.br` e montar `seeds.csv`: URL, tema provável e se é FAQ ([DATASET §2](DATASET.md#2-scraping-srcscraperpy))
+- [x] (P2) Escrever `scraper.py` e deixá-lo rodando
+- [x] (P3) Preparar a planilha de rotulagem e a tabela de casos-limite ([DATASET §5](DATASET.md#5-rotulagem))
 - [ ] (P5) Buscar dataset público equivalente e registrar ([DATASET §8](DATASET.md#8-publicação))
 - [ ] (P1) Enviar a proposta ao professor; preparar o notebook do BERTimbau com um dataset fictício
 
 **Tarde**
-- [ ] (P2) `trechos.py`: quebrar as páginas em trechos, pré-rotular e separar as FAQs ([DATASET §4](DATASET.md#4-páginas--trechos-srctrechospy))
+- [x] (P2) `trechos.py`: quebrar as páginas em trechos, pré-rotular e separar as FAQs ([DATASET §4](DATASET.md#4-páginas--trechos-srctrechospy))
 - [ ] (todos, 30 min) Olhar as contagens por tema e **congelar os temas**, fundindo os que ficaram pequenos
-- [ ] (P3) Carregar `trechos.csv` na planilha, com uma aba por pessoa
+- [ ] (P3) Subir `data/rotulagem.xlsx` no Google Drive e abrir com o Google Sheets (as abas por pessoa já existem)
 
 **Noite**
 - [ ] (todos) Rotular ~360 trechos cada (~1–2 h)

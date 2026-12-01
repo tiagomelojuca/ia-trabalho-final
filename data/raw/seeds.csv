@@ -1,0 +1,12 @@
+site,modo,inicio,tema_semente,max_paginas,max_posts
+prograd,sitemap,https://prograd.ufc.br/wp-sitemap.xml,vida_academica,250,220
+sisu,sitemap,https://sisu.ufc.br/wp-sitemap.xml,ingresso,120,60
+prae,sitemap,https://prae.ufc.br/wp-sitemap.xml,assistencia_estudantil,160,140
+prppg,sitemap,https://prppg.ufc.br/wp-sitemap.xml,pos_graduacao,200,40
+prex,sitemap,https://prex.ufc.br/wp-sitemap.xml,pesquisa_extensao,200,40
+estagios,sitemap,https://estagios.ufc.br/wp-sitemap.xml,estagio,40,10
+biblioteca,sitemap,https://biblioteca.ufc.br/wp-sitemap.xml,bibliotecas,190,58
+ufcinfra,sitemap,https://ufcinfra.ufc.br/wp-sitemap.xml,institucional,150,20
+ouvidoria,sitemap,https://ouvidoria.ufc.br/wp-sitemap.xml,institucional,40,10
+sti,crawl,https://sti.ufc.br/pt,sistemas_ti,150,0
+portal,crawl,https://www.ufc.br/pt,institucional,120,0

@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+
+# coleta bruta: contém nomes de pessoas, não publicar (LGPD). Regenerar com src/scraper.py
+data/raw/paginas.jsonl
