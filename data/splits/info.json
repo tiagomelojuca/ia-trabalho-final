@@ -1,15 +1,14 @@
 {
-  "fonte_dos_rotulos": "provisorio",
+  "fonte_dos_rotulos": "revisado",
   "tamanhos": {
-    "train": 1238,
-    "val": 256,
-    "test": 256
+    "train": 1138,
+    "val": 241,
+    "test": 241
   },
-  "quase_duplicatas_removidas_do_treino": 42,
+  "quase_duplicatas_removidas_do_treino": 65,
   "temas": [
     "assistencia_estudantil",
     "bibliotecas",
-    "estagio",
     "ingresso",
     "institucional",
     "pesquisa_extensao",
@@ -18,8 +17,8 @@
     "vida_academica"
   ],
   "sha256": {
-    "train": "40c64046b765",
-    "val": "1130e6a82351",
-    "test": "320a4f64fef1"
+    "train": "c652c17978e9",
+    "val": "245fb6798c67",
+    "test": "045bacac1c66"
   }
 }

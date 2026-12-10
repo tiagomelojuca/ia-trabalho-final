@@ -2,7 +2,7 @@
   "total_revisados": 1794,
   "descartados": 65,
   "duvidas_pendentes": 0,
-  "total_final": 1729,
+  "total_final": 1685,
   "taxa_correcao_pre_rotulo": 0.1799,
   "n_corrigidos": 311,
   "contagem_por_tema_original": {
@@ -19,15 +19,13 @@
   },
   "contagem_por_tema_final": {
     "pesquisa_extensao": 351,
+    "vida_academica": 256,
     "ingresso": 255,
     "institucional": 236,
     "assistencia_estudantil": 235,
-    "vida_academica": 215,
     "bibliotecas": 193,
     "sistemas_ti": 86,
-    "pos_graduacao": 73,
-    "outros": 44,
-    "estagio": 41
+    "pos_graduacao": 73
   },
   "correcoes_mais_comuns": [
     {
@@ -113,8 +111,8 @@
     ]
   },
   "kappa_final": {
-    "n": 191,
-    "score": 0.8622,
+    "n": 181,
+    "score": 0.8578,
     "discordancias": [
       {
         "tema_a": "ingresso",
@@ -143,6 +141,10 @@
       }
     ]
   },
-  "fusoes_aplicadas": {},
-  "temas_removidos": []
+  "fusoes_aplicadas": {
+    "estagio": "vida_academica"
+  },
+  "temas_removidos": [
+    "outros"
+  ]
 }

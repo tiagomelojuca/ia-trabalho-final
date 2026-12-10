@@ -1,13 +1,12 @@
 ,precision,recall,f1-score,support
-assistencia_estudantil,0.892,0.892,0.892,37.0
-bibliotecas,0.857,0.828,0.842,29.0
-estagio,1.0,1.0,1.0,7.0
-ingresso,0.923,0.973,0.947,37.0
-institucional,0.839,0.839,0.839,31.0
-pesquisa_extensao,0.702,0.892,0.786,37.0
-pos_graduacao,0.933,0.7,0.8,20.0
-sistemas_ti,1.0,0.81,0.895,21.0
-vida_academica,0.886,0.838,0.861,37.0
-accuracy,0.863,0.863,0.863,0.863
-macro avg,0.892,0.863,0.874,256.0
-weighted avg,0.873,0.863,0.864,256.0
+assistencia_estudantil,0.969,0.939,0.954,33.0
+bibliotecas,0.963,0.929,0.945,28.0
+ingresso,0.875,0.946,0.909,37.0
+institucional,0.838,0.939,0.886,33.0
+pesquisa_extensao,0.872,0.82,0.845,50.0
+pos_graduacao,0.909,1.0,0.952,10.0
+sistemas_ti,0.857,0.923,0.889,13.0
+vida_academica,0.879,0.784,0.829,37.0
+accuracy,0.892,0.892,0.892,0.892
+macro avg,0.895,0.91,0.901,241.0
+weighted avg,0.893,0.892,0.891,241.0
