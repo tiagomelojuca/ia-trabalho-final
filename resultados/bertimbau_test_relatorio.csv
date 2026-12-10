@@ -1,0 +1,12 @@
+,precision,recall,f1-score,support
+assistencia_estudantil,0.969,0.939,0.954,33.0
+bibliotecas,0.9,0.964,0.931,28.0
+ingresso,0.921,0.946,0.933,37.0
+institucional,0.889,0.97,0.928,33.0
+pesquisa_extensao,0.918,0.9,0.909,50.0
+pos_graduacao,0.833,1.0,0.909,10.0
+sistemas_ti,1.0,0.769,0.87,13.0
+vida_academica,0.882,0.811,0.845,37.0
+accuracy,0.913,0.913,0.913,0.913
+macro avg,0.914,0.912,0.91,241.0
+weighted avg,0.915,0.913,0.912,241.0
