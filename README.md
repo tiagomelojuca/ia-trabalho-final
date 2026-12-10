@@ -8,7 +8,34 @@ Trabalho final de Inteligência Artificial (UFC). Um classificador de tema trein
 - [docs/PLANO.md](docs/PLANO.md): cronograma e papéis
 - [docs/ROTEIRO_VIDEO.md](docs/ROTEIRO_VIDEO.md): roteiro cronometrado do vídeo (≤ 10 min) e guia de slides
 
-## Preparar o ambiente
+## Como usar (início rápido)
+
+Para testar o assistente localmente, **não é necessário rodar o scraping nem baixar o modelo do spaCy** (`data/dataset.csv`, `data/faq_perguntas.csv` e `modelos/baseline.joblib` já estão no repositório).
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/tiagomelojuca/ia-trabalho-final.git
+cd ia-trabalho-final
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python src/app.py
+```
+
+**Linux / macOS:**
+```bash
+git clone https://github.com/tiagomelojuca/ia-trabalho-final.git
+cd ia-trabalho-final
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python src/app.py
+```
+
+Acesse **http://127.0.0.1:7860** no navegador (a primeira inicialização leva ~20–25 s enquanto carrega o Gradio e o modelo).
+- Por padrão, `src/app.py` usa `modelos/bertimbau/` se existir; caso contrário, usa automaticamente `modelos/baseline.joblib`.
+- Para treinar/reproduzir o **BERTimbau** com GPU gratuita (T4), abra direto no Google Colab:
+  [Abrir `03_bertimbau.ipynb` no Google Colab](https://colab.research.google.com/github/tiagomelojuca/ia-trabalho-final/blob/master/notebooks/03_bertimbau.ipynb) — ao final, baixe `bertimbau.zip` e descompacte na raiz do projeto.
+
+## Preparar o ambiente (pipeline completo, incluindo scraping/anonimização)
 
 ```bash
 python3 -m venv .venv
