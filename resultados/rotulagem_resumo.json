@@ -1,0 +1,148 @@
+{
+  "total_revisados": 1794,
+  "descartados": 65,
+  "duvidas_pendentes": 0,
+  "total_final": 1729,
+  "taxa_correcao_pre_rotulo": 0.1799,
+  "n_corrigidos": 311,
+  "contagem_por_tema_original": {
+    "pesquisa_extensao": 351,
+    "ingresso": 255,
+    "institucional": 236,
+    "assistencia_estudantil": 235,
+    "vida_academica": 215,
+    "bibliotecas": 193,
+    "sistemas_ti": 86,
+    "pos_graduacao": 73,
+    "outros": 44,
+    "estagio": 41
+  },
+  "contagem_por_tema_final": {
+    "pesquisa_extensao": 351,
+    "ingresso": 255,
+    "institucional": 236,
+    "assistencia_estudantil": 235,
+    "vida_academica": 215,
+    "bibliotecas": 193,
+    "sistemas_ti": 86,
+    "pos_graduacao": 73,
+    "outros": 44,
+    "estagio": 41
+  },
+  "correcoes_mais_comuns": [
+    {
+      "de": "pos_graduacao",
+      "para": "pesquisa_extensao",
+      "n": 45
+    },
+    {
+      "de": "vida_academica",
+      "para": "pesquisa_extensao",
+      "n": 43
+    },
+    {
+      "de": "sistemas_ti",
+      "para": "vida_academica",
+      "n": 33
+    },
+    {
+      "de": "ingresso",
+      "para": "vida_academica",
+      "n": 23
+    },
+    {
+      "de": "assistencia_estudantil",
+      "para": "pesquisa_extensao",
+      "n": 20
+    },
+    {
+      "de": "vida_academica",
+      "para": "institucional",
+      "n": 18
+    },
+    {
+      "de": "vida_academica",
+      "para": "ingresso",
+      "n": 18
+    },
+    {
+      "de": "vida_academica",
+      "para": "outros",
+      "n": 14
+    },
+    {
+      "de": "sistemas_ti",
+      "para": "ingresso",
+      "n": 11
+    },
+    {
+      "de": "assistencia_estudantil",
+      "para": "outros",
+      "n": 9
+    }
+  ],
+  "kappa_original": {
+    "n": 191,
+    "score": 0.8622,
+    "discordancias": [
+      {
+        "tema_a": "ingresso",
+        "tema_b": "vida_academica",
+        "n": 9
+      },
+      {
+        "tema_a": "pesquisa_extensao",
+        "tema_b": "vida_academica",
+        "n": 5
+      },
+      {
+        "tema_a": "institucional",
+        "tema_b": "pesquisa_extensao",
+        "n": 3
+      },
+      {
+        "tema_a": "institucional",
+        "tema_b": "vida_academica",
+        "n": 1
+      },
+      {
+        "tema_a": "sistemas_ti",
+        "tema_b": "vida_academica",
+        "n": 1
+      }
+    ]
+  },
+  "kappa_final": {
+    "n": 191,
+    "score": 0.8622,
+    "discordancias": [
+      {
+        "tema_a": "ingresso",
+        "tema_b": "vida_academica",
+        "n": 9
+      },
+      {
+        "tema_a": "pesquisa_extensao",
+        "tema_b": "vida_academica",
+        "n": 5
+      },
+      {
+        "tema_a": "institucional",
+        "tema_b": "pesquisa_extensao",
+        "n": 3
+      },
+      {
+        "tema_a": "institucional",
+        "tema_b": "vida_academica",
+        "n": 1
+      },
+      {
+        "tema_a": "sistemas_ti",
+        "tema_b": "vida_academica",
+        "n": 1
+      }
+    ]
+  },
+  "fusoes_aplicadas": {},
+  "temas_removidos": []
+}
