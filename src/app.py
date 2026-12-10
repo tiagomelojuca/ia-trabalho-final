@@ -16,12 +16,11 @@ assistente = Assistente()
 NOME_MODELO = type(assistente.clf).__name__.replace("Classificador", "")
 
 EXEMPLOS = [
-    "o RU abre no sábado?",
-    "como faço para pedir auxílio moradia?",
-    "quando sai a lista de espera do sisu?",
     "esqueci minha senha do sigaa",
-    "quantos livros posso pegar emprestado na biblioteca?",
-    "qual a capital da França?",
+    "quando sai a lista de espera do sisu?",
+    "como solicitar auxílio moradia estudantil na prae?",
+    "estou com livro emprestado da biblioteca, posso me inscrever no sisu?",
+    "quem ganhou a copa do mundo de 2002?",
 ]
 
 

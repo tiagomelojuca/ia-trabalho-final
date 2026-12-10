@@ -6,6 +6,7 @@ Trabalho final de Inteligência Artificial (UFC). Um classificador de tema trein
 - [docs/DATASET.md](docs/DATASET.md): como o dataset é construído
 - [docs/DATASHEET.md](docs/DATASHEET.md): documentação formal do dataset final, métricas de rotulagem, LGPD e busca pública
 - [docs/PLANO.md](docs/PLANO.md): cronograma e papéis
+- [docs/ROTEIRO_VIDEO.md](docs/ROTEIRO_VIDEO.md): roteiro cronometrado do vídeo (≤ 10 min) e guia de slides
 
 ## Preparar o ambiente
 
