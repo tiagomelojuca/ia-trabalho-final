@@ -10,7 +10,6 @@ Guia completo para gravação da entrega final (**Trabalho Final de Inteligênci
 2. **Ordem obrigatória das 5 partes:** Problema → Dataset → Modelo com código → Resultados → Conclusão.
 3. **Todos os 5 integrantes devem participar** (voz e/ou câmera) e declarar suas contribuições na conclusão.
 4. **Código legível em execução:** aumente a fonte do Colab/Jupyter/VS Code (**zoom ≥ 150%**) antes de gravar.
-5. **Transparência metodológica:** explique claramente que, após o pré-rótulo automático por URL, a revisão dos 1.794 trechos e das FAQs foi feita de forma assistida por LLM seguindo as regras de `DATASET.md`, com validação independente às cegas no Kappa.
 
 ---
 

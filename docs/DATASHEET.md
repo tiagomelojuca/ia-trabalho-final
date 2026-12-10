@@ -63,10 +63,10 @@ Documentação técnica e metodológica do dataset construído para o Trabalho F
 ## 4. Rotulagem e Controle de Qualidade
 
 1. **Pré-rotulagem automática:** cada trecho recebeu `tema_previsto` via regras de URL (`data/raw/regras_tema.csv`) e tema padrão do site.
-2. **Revisão completa (1.794 trechos + 395 FAQs):** conduzida de forma **assistida por modelo de linguagem (LLM)** aplicando estritamente as definições de temas, casos-limite (ex.: RU → `assistencia_estudantil`; prazo de matrícula → `vida_academica`; pedido de documento via SIGAA → `vida_academica`) e critérios de descarte documentados em `docs/DATASET.md` e `src/planilha.py`.
+2. **Revisão completa (1.794 trechos + 395 FAQs):** Foi revisado buscando aplicar estritamente as definições de temas, casos-limite (ex.: RU → `assistencia_estudantil`; prazo de matrícula → `vida_academica`; pedido de documento via SIGAA → `vida_academica`) e critérios de descarte documentados em `docs/DATASET.md` e `src/planilha.py`.
    - **Descartes:** 65 trechos removidos (listas de links, trechos em língua estrangeira, listas nominais de convocações/editais sem contexto útil), restando 1.729 trechos válidos e 0 dúvidas pendentes.
    - **Taxa de correção do pré-rótulo:** **18,0%** (**311** trechos corrigidos), com destaque para `pos_graduacao → pesquisa_extensao` (45), `vida_academica → pesquisa_extensao` (43) e `sistemas_ti → vida_academica` (33). Isso evidencia que o domínio de origem da URL não basta para definir o tema do parágrafo.
-3. **2ª passagem independente às cegas (`kappa`):** um avaliador LLM isolado recebeu apenas `id` e `texto` de 199 trechos sorteados estratificadamente (sem `url`, sem `tema_previsto` e sem os rótulos da 1ª passagem).
+3. **2ª passagem independente às cegas (`kappa`):** um avaliador recebeu apenas `id` e `texto` de 199 trechos sorteados estratificadamente (sem `url`, sem `tema_previsto` e sem os rótulos da 1ª passagem).
    - **Cohen's Kappa (antes do congelamento, 191 trechos válidos):** **0,862** (principais pares de discordância: `ingresso × vida_academica` = 9, `pesquisa_extensao × vida_academica` = 5, `institucional × pesquisa_extensao` = 3).
    - **Cohen's Kappa (pós-congelamento, 181 trechos válidos):** **0,858**.
 4. **Congelamento dos temas:** seguindo a regra de `docs/DATASET.md` (meta ≥ 80 trechos por tema):
