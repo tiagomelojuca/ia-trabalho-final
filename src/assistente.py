@@ -22,7 +22,7 @@ DATASET = RAIZ / "data/dataset.csv"
 TRECHOS = RAIZ / "data/trechos.csv"
 FAQ = RAIZ / "data/faq_perguntas.csv"
 
-LIMIAR_PADRAO = 0.25  # escolhido no notebook 04 para o baseline; refazer com o BERTimbau
+LIMIAR_PADRAO = 0.40  # calibrado no notebook 04 com o BERTimbau (75% cobertura, 75% acerto nas FAQs)
 NAO_SEI = "Não sei responder isso com segurança. Consulte https://www.ufc.br ou a coordenação do seu curso."
 
 

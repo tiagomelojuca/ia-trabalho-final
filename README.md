@@ -4,6 +4,7 @@ Trabalho final de Inteligência Artificial (UFC). Um classificador de tema trein
 
 - [docs/PROPOSTA.md](docs/PROPOSTA.md): o problema e a solução
 - [docs/DATASET.md](docs/DATASET.md): como o dataset é construído
+- [docs/DATASHEET.md](docs/DATASHEET.md): documentação formal do dataset final, métricas de rotulagem, LGPD e busca pública
 - [docs/PLANO.md](docs/PLANO.md): cronograma e papéis
 
 ## Preparar o ambiente
@@ -21,23 +22,31 @@ python3 -m venv .venv
 | 1. Raspar os sites | `.venv/bin/python src/scraper.py` | `data/raw/seeds.csv` → `data/raw/paginas.jsonl` |
 | 2. Gerar trechos pré-rotulados | `.venv/bin/python src/trechos.py` | `paginas.jsonl` + `data/raw/regras_tema.csv` → `data/trechos.csv`, `data/faq_perguntas.csv` |
 | 3. Gerar a planilha de revisão | `.venv/bin/python src/planilha.py` | `trechos.csv` → `data/rotulagem.xlsx` |
-| 4. Revisão humana | Google Sheets | `rotulagem.xlsx` revisada |
-| 5. Consolidar | `.venv/bin/python src/consolidar.py` | `rotulagem.xlsx` → `data/dataset.csv` + taxa de correção e kappa |
+| 4. Revisão e rotulagem | `rotulagem.xlsx` + `faq_perguntas.csv` | `rotulagem.xlsx` revisada (1.794 trechos + 199 kappa + 395 FAQs) |
+| 5. Consolidar | `.venv/bin/python src/consolidar.py --fundir estagio=vida_academica --remover outros --atualizar-faq` | `rotulagem.xlsx` → `data/dataset.csv` (1.685 trechos, 8 temas) + `resultados/rotulagem_resumo.json` |
 
-Os passos 1 a 3 já foram executados em 01/12/2026. O `paginas.jsonl` **não vai para o repositório**: tem nomes de pessoas (LGPD). Para regenerá-lo, rode o passo 1. **Não rode o passo 3 de novo depois que a revisão começar**: com `--forcar`, ele sobrescreve a planilha.
+Os passos 1 a 5 já foram executados e congelados. O `paginas.jsonl` **não vai para o repositório**: tem nomes de pessoas (LGPD). Para regenerá-lo, rode o passo 1. **Não rode o passo 3 de novo**: com `--forcar`, ele sobrescreve a planilha revisada.
 
 ## Modelos e assistente
 
 | passo | onde | o que faz |
 |-------|------|-----------|
-| 6. Separar treino/validação/teste | `.venv/bin/python src/prepare.py` | `data/splits/`, por página. Usa `data/dataset.csv` se existir; senão, os palpites automáticos (modo **provisório**) |
-| 7. Baseline | `notebooks/02_baseline.ipynb` | TF-IDF + regressão logística → `modelos/baseline.joblib` |
-| 8. BERTimbau | `notebooks/03_bertimbau.ipynb` no **Colab com GPU T4** | fine-tuning → `modelos/bertimbau/` (baixe o zip no fim do notebook e descompacte na raiz do projeto) |
-| 9. Avaliação com perguntas reais | `notebooks/04_avaliacao.ipynb` | perguntas das FAQs, qualidade da busca, escolha do limiar do "não sei" |
-| 10. Assistente | `.venv/bin/python src/app.py` | interface em http://localhost:7860 (BERTimbau se existir, senão baseline) |
+| 6. Separar treino/validação/teste | `.venv/bin/python src/prepare.py` | `data/splits/` (por página, sem vazamento). Hashes `sha256`: `train=c652c17978e9`, `val=245fb6798c67`, `test=045bacac1c66` |
+| 7. Análise exploratória (EDA) | `notebooks/01_eda.ipynb` | contagens por tema, auditoria LGPD, tamanho dos trechos → `resultados/eda_*.png` |
+| 8. Baseline | `notebooks/02_baseline.ipynb` | TF-IDF + Regressão Logística (`C=1`) → `modelos/baseline.joblib` |
+| 9. BERTimbau | `notebooks/03_bertimbau.ipynb` no **Colab com GPU T4** | fine-tuning (`lr=2e-5`, 4 épocas) → `modelos/bertimbau/` (baixe `bertimbau.zip` no fim do notebook e descompacte na raiz) |
+| 10. Avaliação com perguntas reais | `notebooks/04_avaliacao.ipynb` | avaliação em 394 FAQs, busca (`acerto@1`/`acerto@3`), limiar τ = `0.40` |
+| 11. Assistente | `.venv/bin/python src/app.py` | interface Gradio em http://localhost:7860 (BERTimbau se existir, senão baseline) |
 
-Métricas, matrizes de confusão e gráficos ficam em `resultados/`.
+## Resultados principais (splits revisados)
 
-**Enquanto a revisão não termina**, tudo roda com os palpites automáticos. Esses números servem só para testar o código. Quando a revisão acabar: rode `src/consolidar.py` e `src/prepare.py` e execute os notebooks de novo, sem mudar mais nada.
+| Avaliação | Modelo / Métrica | Macro-F1 | Acurácia |
+|-----------|------------------|---------:|---------:|
+| Trechos — Teste (`n=241`) | Baseline (TF-IDF + Reg. Logística) | 0,901 | 89,2% |
+| Trechos — Teste (`n=241`) | **BERTimbau base (`lr=2e-5`)** | **0,910** | **91,3%** |
+| Perguntas de FAQ (`n=394`) | BERTimbau (domínio cruzado) | 0,448 | 63,2% |
+| Rotulagem (Kappa de Cohen) | 181 trechos às cegas (pós-congelamento) | **0,858** | — |
+
+Métricas completas, matrizes de confusão, análise de erros e gráficos ficam em `resultados/`.
 
 Para rodar os notebooks localmente, instale o Jupyter (`.venv/bin/pip install jupyter`) e abra com `.venv/bin/jupyter lab`. Para testar o notebook do BERTimbau sem GPU, com uma versão minúscula: `SMOKE=1 .venv/bin/jupyter lab`.
